@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Pixelify Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+/* Custom Gradients - Desaturated */
+.bg-mesh {
+  background-color: #050505;
+  background-image: 
+    radial-gradient(at 50% 0%, hsla(0,0%,30%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(0,0%,20%,0.1) 0, transparent 50%);
+}
+
+
+.pixelify-sans {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Typing Animation */
+.typing-container {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  transition: all 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.typing-text {
+  overflow: hidden;
+  border-right: 2px solid rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: .15em;
+  animation: 
+    typing 2s steps(10, end),
+    blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: rgba(255, 255, 255, 0.5); }
+}
+
+/* Systemic Unfolding Animation */
+.unfold-content {
+  opacity: 0;
+  transform-origin: top;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  animation: unfold 1s cubic-bezier(0.16, 1, 0.3, 1) forwards, 
+             scanline-flicker 0.4s ease-out forwards;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(-20deg) scaleY(0.5) translateY(-20px) translate3d(0,0,0);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) scaleY(1) translateY(0) translate3d(0,0,0);
+  }
+}
+
+@keyframes scanline-flicker {
+  0% { opacity: 0; filter: brightness(2); }
+  20% { opacity: 0.8; filter: brightness(1.5); }
+  40% { opacity: 0.4; filter: brightness(2); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+
+/* Minimalist Integrated Styles */
+.pixel-button {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  will-change: transform, opacity;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.1em;
+}
+
+.pixel-button:hover:not(:disabled) {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.terminal-box {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  backdrop-filter: blur(16px);
+  will-change: transform, opacity;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* Prevent layout shift from scrollbar */
+html {
+  scrollbar-gutter: stable;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
